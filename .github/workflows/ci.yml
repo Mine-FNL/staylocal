@@ -1,0 +1,52 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  ceiling-ubuntu:
+    name: Ceiling replay (ubuntu)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Run ceiling replay
+        run: |
+          set -euo pipefail
+          python3 evaluate.py | tee ceiling.json
+      - name: Check ceiling and row count
+        run: |
+          python3 - <<'PY'
+          import json, sys
+          d = json.load(open("ceiling.json"))
+          print(f"n={d['n']} instance_accuracy={d['instance_accuracy']}")
+          sys.exit(0 if d["n"] == 140 and d["instance_accuracy"] == 1.0 else 1)
+          PY
+
+  ceiling-macos:
+    name: Ceiling replay (macOS, self-hosted)
+    runs-on: [self-hosted, macOS, agent3-mbp-staylocal-ci]
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - name: Show Python version
+        run: python3 --version
+      - name: Run ceiling replay
+        run: |
+          set -euo pipefail
+          python3 evaluate.py | tee ceiling.json
+      - name: Check ceiling and row count
+        run: |
+          python3 - <<'PY'
+          import json, sys
+          d = json.load(open("ceiling.json"))
+          print(f"n={d['n']} instance_accuracy={d['instance_accuracy']}")
+          sys.exit(0 if d["n"] == 140 and d["instance_accuracy"] == 1.0 else 1)
+          PY
