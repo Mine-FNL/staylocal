@@ -1,7 +1,7 @@
 ---
 language:
   - en
-license: apache-2.0
+license: mit
 size_categories:
   - n<1K
 task_categories:
@@ -46,7 +46,7 @@ This split was written by the author of the gold. It is a schema and a scorer, n
 
 ## Splits
 
-`test`: 140 rows. Seven subsets (meetings, finance, legal, people, sales, ops, knowledge) by four levels (L1 single span, L2 distractor, L3 multi-record or gap, L4 must abstain), five rows each.
+`test`: 140 rows. Seven subsets (meetings, finance, legal, people, sales, ops, knowledge) by four levels (L1 no distractor, L2 distractor, L3 multi-record or gap, L4 must abstain), five rows each. Abstain fields are not L4-only: they appear on 5 L1, 30 L2, 25 L3 and all 35 L4 rows.
 
 ## Scoring
 
