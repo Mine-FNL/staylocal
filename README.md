@@ -37,6 +37,8 @@ configs:
 ---
 
 # StayLocal
+[![CI](https://github.com/Mine-FNL/staylocal/actions/workflows/ci.yml/badge.svg)](https://github.com/Mine-FNL/staylocal/actions/workflows/ci.yml)
+[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://github.com/Mine-FNL/staylocal/blob/main/LICENSE)
 
 Open-book extraction. A row is a document, a gold field map, the evidence spans that must appear in the document, and the fields that must stay empty.
 
