@@ -50,3 +50,19 @@ jobs:
           print(f"n={d['n']} instance_accuracy={d['instance_accuracy']}")
           sys.exit(0 if d["n"] == 140 and d["instance_accuracy"] == 1.0 else 1)
           PY
+
+  tests:
+    name: Unit tests (ubuntu)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install pytest
+        run: |
+          set -euo pipefail
+          python3 -m pip install --upgrade pip
+          python3 -m pip install pytest
+      - name: Run unit tests
+        run: pytest -q tests/
