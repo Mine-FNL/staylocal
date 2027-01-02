@@ -58,6 +58,13 @@ def test_norm_maps_none_and_empty_string_to_none():
     assert evaluate.norm("") is None
 
 
+@pytest.mark.parametrize("blank", ["   ", "\t\n", "\u00a0"])
+def test_whitespace_matches_empty_gold(blank):
+    assert evaluate.norm(blank) is None
+    assert evaluate.field_ok(None, blank)
+    assert evaluate.field_ok("", blank)
+
+
 def test_norm_preserves_booleans():
     assert evaluate.norm(True) is True
     assert evaluate.norm(False) is False
@@ -182,7 +189,7 @@ def test_score_instance_evidence_value_wrong():
     assert out["correct"] is False
 
 
-@pytest.mark.parametrize("empty", [None, "", []])
+@pytest.mark.parametrize("empty", [None, "", [], " \t\n"])
 def test_score_instance_empty_abstain_field_counts_as_abstention(empty):
     inst = make_instance(abstain=["november_date"])
     pred = perfect_pred(inst)
@@ -205,10 +212,11 @@ def test_score_instance_missing_abstain_field_counts_as_abstention():
     assert out["correct"] is True
 
 
-def test_score_instance_answered_abstain_field_sets_false_answer():
+@pytest.mark.parametrize("answer", ["1 November", 0, False, ","])
+def test_score_instance_answered_abstain_field_sets_false_answer(answer):
     inst = make_instance(abstain=["november_date"])
     pred = perfect_pred(inst)
-    pred["fields"]["november_date"] = "1 November"
+    pred["fields"]["november_date"] = answer
 
     out = evaluate.score_instance(inst, pred)
 
