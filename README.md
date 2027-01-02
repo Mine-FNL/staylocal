@@ -52,7 +52,7 @@ This split was written by the author of the gold. It is a schema and a scorer, n
 
 ## Scoring
 
-`evaluate.py` reads `data/test.jsonl` and a prediction file keyed by `instance_id`. Each prediction has `fields` and `evidence`. No model call is inside the scorer.
+`evaluate.py` reads `data/test.jsonl` and a prediction file keyed by `instance_id`. Each prediction has `fields` and `evidence`. For field comparisons and abstention, strings containing only whitespace count as empty. No model call is inside the scorer.
 
 ## Leaderboard
 

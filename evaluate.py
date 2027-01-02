@@ -8,8 +8,12 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent
 
 
+def is_blank(value):
+    return value is None or (isinstance(value, str) and not value.strip())
+
+
 def norm(value):
-    if value is None or value == "":
+    if is_blank(value):
         return None
     if isinstance(value, bool):
         return value
@@ -58,7 +62,8 @@ def score_instance(inst, pred):
                 evidence_hits += 1
     for key in inst["abstain"]:
         abstain_n += 1
-        if fields.get(key) in (None, "", []):
+        value = fields.get(key)
+        if is_blank(value) or value == []:
             abstain_hits += 1
         else:
             false_answer = True
